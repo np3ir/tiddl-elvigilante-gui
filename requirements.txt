@@ -20,7 +20,10 @@ tomlkit==0.15.2
 # Dolby Atmos tracks: skip-existing is scoped to each track's own folder, the real
 # on-disk name/casing is preserved, and an Atmos request treats Atmos as a distinct
 # modality (a same-titled stereo FLAC in another album no longer masks it).
-# v1.0.27 re-pin (main @33f17ec) adds: TIDAL "View all" artist URLs
+# v1.0.30 re-pin (main @42922d1) adds: TIDAL URLs with a slug before the id
+# (/artist/ola-gjeilo/62159, digit-only slugs like /artist/112/33005) resolve to the
+# numeric id (core PR #51).
+# Previous pin v1.0.27 (main @33f17ec) adds: TIDAL "View all" artist URLs
 # (/artist/ARTIST_ALBUMS/view-all?artistId=N) resolve to the artist, and resources are
 # deduplicated by (type, id) before dispatch (GUI issue #6, core PR #50).
 # Previous pin v1.0.26 (main @4e2d678) adds: partial TIDAL release dates (year-only /
@@ -30,4 +33,4 @@ tomlkit==0.15.2
 # ProactorEventLoop teardown noise (OSError WinError 10022) is silenced, and the
 # standalone cover with an empty [cover.templates] is now saved next to the audio
 # as cover.jpg (album/track/playlist) instead of at the download root.
-tiddl-elvigilante @ git+https://github.com/np3ir/tiddl-elvigilante.git@33f17ec105138e50051426e8eac6eb30f977779a
+tiddl-elvigilante @ git+https://github.com/np3ir/tiddl-elvigilante.git@42922d13c2591214e5ceae599adfc3ae0a8dda44
