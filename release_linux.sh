@@ -10,7 +10,7 @@
 #   sudo apt install -y python3-pip python3-venv clang cmake ninja-build \
 #       pkg-config libgtk-3-dev liblzma-dev git curl unzip xz-utils zip
 # Entorno Python (venv recomendado):
-#   pip install "flet[all]==0.86.1" tomlkit
+#   pip install "flet[all]==1.1.4" tomlkit
 #   (tiddl NO se instala aqui: flet build lo embebe leyendo requirements.txt,
 #    que lo declara como dependencia git. Asi la GUI corre tiddl in-process y
 #    no necesita un binario tiddl separado ni Python del sistema >= 3.12.)
