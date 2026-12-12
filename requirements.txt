@@ -33,4 +33,4 @@ tomlkit==0.15.3
 # ProactorEventLoop teardown noise (OSError WinError 10022) is silenced, and the
 # standalone cover with an empty [cover.templates] is now saved next to the audio
 # as cover.jpg (album/track/playlist) instead of at the download root.
-tiddl-elvigilante @ git+https://github.com/np3ir/tiddl-elvigilante.git@42922d13c2591214e5ceae599adfc3ae0a8dda44
+tiddl-elvigilante @ git+https://github.com/np3ir/tiddl-elvigilante.git@1291f9735c5dcc1fd7c9177d3480eb8769c0504b

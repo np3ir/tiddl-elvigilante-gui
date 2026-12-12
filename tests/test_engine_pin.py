@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # The exact engine commit published as v1.5.5 (post-merge tiddl-elvigilante main).
 # Bump these two (and only these) on every release; other tests import them.
-ENGINE_V1_5_5_COMMIT = "33f17ec105138e50051426e8eac6eb30f977779a"
-EXPECTED_APP_VERSION = "1.0.29"
+ENGINE_V1_5_5_COMMIT = "1291f9735c5dcc1fd7c9177d3480eb8769c0504b"
+EXPECTED_APP_VERSION = "1.0.30"
 
 
 def _requirements_text() -> str:
@@ -135,7 +135,7 @@ def test_tiddl_commit_single_module_assignment_is_derived_call():
 
 
 def test_reference_source_passes_both_checks():
-    good = 'APP_VERSION = "1.0.29"\nTIDDL_COMMIT = _tiddl_commit()\n'
+    good = f'APP_VERSION = "{EXPECTED_APP_VERSION}"\nTIDDL_COMMIT = _tiddl_commit()\n'
     assert _app_version_ok(good)
     assert _tiddl_commit_ok(good)
 
