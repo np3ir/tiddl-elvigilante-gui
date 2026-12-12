@@ -3,7 +3,7 @@
 The v1.0.24 Windows smoke crashed at startup with
 `TypeError: Dropdown.__init__() got an unexpected keyword argument 'on_change'`
 because `build_settings_tab` built the B2 selector as
-`ft.Dropdown(..., on_change=self.on_dest_mode_change)`. The bundled Flet (0.86.1)
+`ft.Dropdown(..., on_change=self.on_dest_mode_change)`. The Flet bundled at the time (0.86.1)
 does NOT accept `on_change` as a `Dropdown` constructor keyword — the handler must
 be attached AFTER construction, as an attribute (the pattern already used for
 `f_cover_save`).
@@ -21,7 +21,7 @@ import sys
 
 import pytest
 
-import flet as ft  # the same package the Windows build bundles (0.86.1)
+import flet as ft  # the same package the Windows build bundles (see requirements.txt)
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import main  # noqa: E402
@@ -33,10 +33,10 @@ REQUIREMENTS = os.path.join(ROOT, "requirements.txt")
 
 # --- the Flet under test is EXACTLY the one requirements.txt pins -----------
 # These real-ctor assertions only prove compatibility for the Flet the build
-# actually packages. requirements.txt pins it with `flet==0.86.1`, so the test
+# actually packages. requirements.txt pins it with `flet==1.1.4`, so the test
 # reads that exact pin from the file (no hand-maintained duplicate constant) and
-# demands the installed version equal it exactly — a prefix like 0.86.x would let
-# 0.86.0 / 0.86.2 through, which are NOT the packaged version.
+# demands the installed version equal it exactly — a prefix like 1.1.x would let
+# 1.1.3 / 1.1.5 through, which are NOT the packaged version.
 def _read(path):
     with open(path, "r", encoding="utf-8") as fh:
         return fh.read()
@@ -84,7 +84,7 @@ def test_installed_flet_equals_the_exact_requirements_pin():
     """Read the exact `flet==<v>` pin from the real requirements.txt and demand
     the installed Flet equal it exactly — this is the version the build packages."""
     pin = exact_pin(_read(REQUIREMENTS), "flet")
-    assert pin == "0.86.1", f"unexpected flet pin in requirements: {pin!r}"
+    assert pin == "1.1.4", f"unexpected flet pin in requirements: {pin!r}"
     assert _md.version("flet") == pin, (
         f"installed flet {_md.version('flet')!r} != pinned {pin!r}; the real-ctor "
         "assertions are only valid for the packaged version"

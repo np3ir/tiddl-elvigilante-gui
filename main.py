@@ -1500,16 +1500,15 @@ class TiddlGui:
     def open_url(self, url: str):
         """Open ``url`` in the system browser. Safe from any thread.
 
-        ``Page.launch_url`` is a coroutine function in Flet 0.86: calling it
-        without awaiting (e.g. ``on_click=lambda e: page.launch_url(url)``) just
-        creates a coroutine that is never run, so the click silently did
-        nothing. ``run_task`` schedules a coroutine on the page's event loop.
+        ``UrlLauncher().launch_url`` is a coroutine function: calling it
+        without awaiting (e.g. from an ``on_click`` lambda) just creates a
+        coroutine that is never run, so the click silently does nothing.
+        ``run_task`` schedules a coroutine on the page's event loop.
         """
         self.page.run_task(self._launch_url, url)
 
     async def _launch_url(self, url: str):
-        # A real coroutine function: run_task rejects Page.launch_url itself
-        # (its @deprecated wrapper hides that it is async).
+        # A real coroutine function, as run_task requires.
         await ft.UrlLauncher().launch_url(url)
 
     def refresh(self, *controls):
