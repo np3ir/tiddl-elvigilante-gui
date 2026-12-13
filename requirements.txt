@@ -20,7 +20,9 @@ tomlkit==0.15.3
 # Dolby Atmos tracks: skip-existing is scoped to each track's own folder, the real
 # on-disk name/casing is preserved, and an Atmos request treats Atmos as a distinct
 # modality (a same-titled stereo FLAC in another album no longer masks it).
-# v1.0.30 re-pin (main @42922d1) adds: TIDAL URLs with a slug before the id
+# v1.0.31 pin (v1.5.7 @b1fa384): Pydantic v2, login fix when TIDAL omits the
+# Apple/Google account id, unused dependencies dropped (core PRs #53-#56).
+# Previous pin v1.0.30 (main @42922d1) adds: TIDAL URLs with a slug before the id
 # (/artist/ola-gjeilo/62159, digit-only slugs like /artist/112/33005) resolve to the
 # numeric id (core PR #51).
 # Previous pin v1.0.27 (main @33f17ec) adds: TIDAL "View all" artist URLs
@@ -33,4 +35,4 @@ tomlkit==0.15.3
 # ProactorEventLoop teardown noise (OSError WinError 10022) is silenced, and the
 # standalone cover with an empty [cover.templates] is now saved next to the audio
 # as cover.jpg (album/track/playlist) instead of at the download root.
-tiddl-elvigilante @ git+https://github.com/np3ir/tiddl-elvigilante.git@1291f9735c5dcc1fd7c9177d3480eb8769c0504b
+tiddl-elvigilante @ git+https://github.com/np3ir/tiddl-elvigilante.git@b1fa38465c9c6096630772eacbecda6fbbfd570a
