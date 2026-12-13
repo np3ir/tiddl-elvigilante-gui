@@ -13,14 +13,14 @@
 #        brew install python ffmpeg cocoapods
 #   3. Entorno Python. Usa python3.14 de brew EXPLICITAMENTE: si el venv se
 #      crea con un python3 viejo, hereda un pip anticuado que no ve flet
-#      0.86.1 ("Could not find a version ... flet[all]==0.86.1"). Actualiza
+#      1.1.4 ("Could not find a version ... flet[all]==1.1.4"). Actualiza
 #      pip antes de instalar. NO hace falta instalar tiddl ni pyinstaller aqui:
 #      flet build embebe tiddl leyendo requirements.txt (dependencia git), asi
 #      la GUI corre tiddl in-process.
 #        python3.14 -m venv ~/tiddl-venv   # o "$(brew --prefix)/bin/python3.14"
 #        source ~/tiddl-venv/bin/activate
 #        python -m pip install --upgrade pip
-#        pip install "flet[all]==0.86.1" tomlkit
+#        pip install "flet[all]==1.1.4" tomlkit
 #   Correr este script SIEMPRE con el venv activado.
 #
 # Resultado: dist-mac/tiddl-ElVigilante-<version>-macos.dmg

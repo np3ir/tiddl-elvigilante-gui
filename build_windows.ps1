@@ -80,7 +80,13 @@ Remove-DirStrict -Path (Join-Path $Dst "build") -What 'el build anterior'
 # No se sobrescriben HOME/USERPROFILE: el código fuente ya se copia a una ruta
 # sin espacios y las cachés que necesitan ruta corta tienen variables propias.
 $env:PUB_CACHE = "C:\fb\pubcache"
-$env:PATH = "C:\fb\flutter\3.44.4\bin;$env:PATH"
+# Version de Flutter que exige el flet fijado en requirements.txt
+# (flet.version.flutter_version: flet 1.1.4 -> 3.47.9).
+$flutterBin = "C:\fb\flutter\3.47.9\bin"
+if (-not (Test-Path (Join-Path $flutterBin "flutter.bat") -PathType Leaf)) {
+    throw "Falta Flutter 3.47.9 en '$flutterBin' (lo exige flet 1.1.4). Instalalo ahi antes de compilar."
+}
+$env:PATH = "$flutterBin;$env:PATH"
 
 Set-Location $Dst
 "y" | flet build windows --project tiddl-gui --product "tiddl by ElVigilante" --company ElVigilante --build-version $appVersion

@@ -1,6 +1,6 @@
 """The update button (and the GitHub / login links) opened nothing in 1.0.26.
 
-In Flet 0.86 ``Page.launch_url`` is a coroutine function. ``on_click=lambda e:
+In Flet 0.86 ``Page.launch_url`` was a coroutine function (removed in 1.0). ``on_click=lambda e:
 page.launch_url(url)`` only created a coroutine that was never awaited, so the
 click silently did nothing. All callers must go through ``TiddlGui.open_url``,
 which schedules it with ``page.run_task``.
@@ -14,12 +14,11 @@ import flet as ft
 MAIN = Path(__file__).resolve().parent.parent / "main.py"
 
 
-def test_flet_launch_url_is_a_coroutine_function():
-    # The decorator hides it from inspect.iscoroutinefunction, so unwrap first.
-    fn = inspect.unwrap(ft.Page.launch_url)
-    assert inspect.iscoroutinefunction(fn) or inspect.iscoroutinefunction(
-        ft.Page.launch_url
-    ) or "async def" in inspect.getsource(ft.Page.launch_url)
+def test_page_launch_url_is_gone_and_url_launcher_is_async():
+    # Flet 1.0 removed Page.launch_url; UrlLauncher().launch_url is the only
+    # API, and it is a coroutine function that must be awaited.
+    assert not hasattr(ft.Page, "launch_url")
+    assert inspect.iscoroutinefunction(ft.UrlLauncher.launch_url)
 
 
 def _launch_url_uses():
@@ -46,13 +45,8 @@ def test_open_url_schedules_a_real_coroutine_function():
     assert "await ft.UrlLauncher().launch_url(url)" in src
 
 
-def test_run_task_accepts_the_helper_but_rejects_page_launch_url():
-    class _P:  # mimic what run_task checks
-        pass
-
+def test_run_task_gets_a_real_coroutine_function():
     async def _launch_url(url):
         return None
 
     assert inspect.iscoroutinefunction(_launch_url)
-    assert not inspect.iscoroutinefunction(ft.Page.launch_url)  # why it was rejected
-    assert inspect.iscoroutinefunction(ft.UrlLauncher.launch_url)

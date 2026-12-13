@@ -398,10 +398,10 @@ def test_29_release_lib_has_a_tested_entitlement_guard():
 
 # --- invariants (#19, #20) -------------------------------------------------
 def test_19_app_version_unchanged_ast():
-    assert tep._app_version_ok(_read(MAIN_PY)) is True  # APP_VERSION == "1.0.24" (robust AST)
+    assert tep._app_version_ok(_read(MAIN_PY)) is True  # APP_VERSION == tep.EXPECTED_APP_VERSION (robust AST)
 
 
 def test_20_engine_and_flet_pins_unchanged():
     req = _read(os.path.join(ROOT, "requirements.txt"))
-    assert "flet==0.86.1" in req
+    assert "flet==1.1.4" in req
     assert f"tiddl-elvigilante.git@{tep.ENGINE_V1_5_5_COMMIT}" in req

@@ -14,13 +14,13 @@ brew install python ffmpeg cocoapods
 
 # Entorno Python aislado. IMPORTANTE: usa python3.14 de Homebrew de forma
 # explícita — si `python3` a secas apunta a un Python viejo del sistema, el
-# venv hereda un pip anticuado que NO puede ver flet 0.86.1 (dará el error
-# "Could not find a version that satisfies flet[all]==0.86.1", mostrando
+# venv hereda un pip anticuado que NO puede ver flet 1.1.4 (dará el error
+# "Could not find a version that satisfies flet[all]==1.1.4", mostrando
 # solo hasta 0.28.x). Y siempre actualiza pip primero.
 python3.14 -m venv ~/tiddl-venv          # o "$(brew --prefix)/bin/python3.14" si no está en el PATH
 source ~/tiddl-venv/bin/activate
 python -m pip install --upgrade pip
-pip install "flet[all]==0.86.1" tomlkit
+pip install "flet[all]==1.1.4" tomlkit
 ```
 
 > tiddl NO se instala aquí: `flet build` lo embebe leyendo `requirements.txt`
@@ -78,6 +78,9 @@ gh release upload v1.0.8 dist-mac/tiddl-ElVigilante-1.0.8-macos.dmg -R np3ir/tid
 
 - **Arquitectura**: el DMG sale para la arquitectura del Mac que compila
   (Apple Silicon en M1/M2/...). Cubre cualquier Mac moderno.
+- **Flet 1.1.4**: el primer `flet build macos` descarga solo Flutter 3.47.9 en
+  `~/flutter/3.47.9`. El `.app` se llama ahora `tiddl by ElVigilante.app` (el
+  script lo busca con `*.app`) y requiere **macOS 12 o superior**.
 - **Versiones**: usa el mismo número que el release de GitHub existente para
   añadirle el DMG, o crea release nuevo si es una versión nueva.
 - Los gotchas del build (SIGPIPE del `yes`, staging limpio porque flet
